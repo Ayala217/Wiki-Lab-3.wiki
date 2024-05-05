@@ -17,6 +17,12 @@ En primer lugar, el grupo del laboratorio hizo uso del modo físico del programa
 
 Con la topología de red montada, el siguiente paso fue realizar las configuraciones básicas de los switches y del router, además, se configuró el protocolo STP en los switches con el fin de evitar bucles y por ende, el mal funcionamiento de la comunicación de datos entre nodos terminales. El protocolo STP utilizado fue el RSTP (Rapid Spanning Tree Protocol), el cual cumple la misma función que el protocolo STP, con la adición de que incluye mejoras en la rapidez y eficacia del mismo. Por consiguiente, se escogió al _Switch 3_ como el puente raíz, debido a que está ubicado de forma central en la red LAN del Campus, de esta forma, se maximiza la eficacia de dicho protocolo.
 
+El siguiente paso, fue el de realizar la configuración básica del Router, además de habilitar el protocolo RIP mediante los siguientes comandos:
+
+![image](https://github.com/Ayala217/Wiki-Lab-3/assets/140421850/1df934db-52bb-4bd0-b697-b76f8b3e2993)
+
+De esa forma, se asigna el protocolo RIP a la network a la que se desea conectar.
+
 ![image](https://github.com/Ayala217/Wiki-Lab-3/assets/140421850/efcf22c7-bca1-47d8-9ca1-74742c068852)
  
 ##### _Fig2_ , Topología de red del Campus.
@@ -151,6 +157,100 @@ Para la realización del presente procedimiento fue necesario hacer uso de los d
 ![image](https://github.com/Ayala217/Wiki-Lab-3/assets/140421850/a7a69557-a1db-4541-9905-b882e18ec2c6)
 
 ##### _Fig16_ Pestaña AP group
+
+#### Paso 8. En la configuración del dispositivo AP, se accede a la pestaña WLC y se asigna la dirección IP del WLC.
+
+![image](https://github.com/Ayala217/Wiki-Lab-3/assets/140421850/f9aa15b8-a4e0-487d-b0e7-7f583043063e)
+
+##### _Fig17_ Pestaña WLC del AP.
+
+#### Paso 9. Desde la pestaña Wireless de cada dispositivo inalámbrico, se coloca en el SSID el nombre de la red, y en el campo _PSK Pass Phrase_ se coloca la contraseña asignada anteriormente en la configuración de las WLANs del WLC.
+
+Una vez realido este proceso, el grupo del laboratorio observó como los dispositivos inalámbricos se conectaron al dispositivo AP, permitiendo así la conexión con los demás dispositivos de la red, además del acceso a la página web personalizada.
+
+### Resultado de la topología de red
+
+![image](https://github.com/Ayala217/Wiki-Lab-3/assets/140421850/689210a1-ce0c-43f3-90f9-0380df447254)
+
+##### _Fig18_ Topología de red.
+
+## Subneteo y tabla de direccionamiento
+
+| Dispositivo | Interfaz | Dirección IP | Máscara de subred | Puerta de enlace |
+|--------------|--------------|--------------|--------------|--------------|
+| PC0    | Fa0/21    | 129.12.55.10    | 255.255.255.0    | 129.12.55.1    |
+| PC1    | Fa0/16    | 129.12.40.10    | 255.255.248.0    | 129.12.40.1    |
+| PC2    | Fa0/11    | 129.12.20.10    | 255.255.255.0    | 129.12.20.1    |
+| PC3    | Fa0/7   | 129.12.35.10    | 255.255.255.0    | 129.12.35.1    |
+| PC4    | Fa0/22    | 129.12.55.11    | 255.255.255.0    | 129.12.55.1    |
+| PC5    | Fa0/17    | 129.12.40.11    | 255.255.248.0    | 129.12.40.1    |
+| PC6    | Fa0/12    | 129.12.20.11    | 255.255.255.0    | 129.12.20.1    |
+| PC7    | Fa0/8   | 129.12.35.11    | 255.255.255.0    | 129.12.35.1    |
+| PC8    | Fa0/23    | 129.12.55.12    | 255.255.255.0    | 129.12.55.1    |
+| PC9    | Fa0/18    | 129.12.40.12    | 255.255.248.0    | 129.12.40.1    |
+| PC10    | Fa0/13    | 129.12.20.12    | 255.255.255.0    | 129.12.20.1    |
+| PC11   | Fa0/9   | 129.12.35.12    | 255.255.255.0    | 129.12.35.1    |
+| WLC-3504   | Gi0/1   | 129.12.0.4    | 255.255.255.0    | 129.12.0.1    |
+| Server-dhcp   | Fa0/3   | 129.12.0.5    | 255.255.248.0    | 129.12.0.1    |
+| R1   | Fa0/0   | 129.12.0.1    | 255.255.248.0    | NA    |
+| R1   | Fa0/0.20   | 129.12.20.1    | 255.255.248.0    | NA    |
+| R1   | Fa0/0.35   | 129.12.35.1    | 255.255.248.0    | NA    |
+| R1   | Fa0/0.40   | 129.12.40.1    | 255.255.248.0    | NA    |
+| R1   | Fa0/0.55   | 129.12.55.1    | 255.255.255.0    | NA    |
+| R1   | Serial0/3/0   | 11.131.3.1    | 255.255.255.0    | NA    |
+| R2   | Serial0/3/0   | 11.131.3.2    | 255.255.255.0    | NA    |
+| R2   | Fa0/0   | 209.174.52.1    | 255.255.255.0    | NA    |
+| Server DNS   | Fa0/0   | 209.174.52.11    | 255.255.255.0    | 209.174.52.1    |
+| Server Web   | Fa0/0   | 209.174.52.12    | 255.255.255.0    | 209.174.52.1    |
+| Smartphone-estudiante   | Wireless   | 129.12.0.20    | 255.255.248.0    | 129.12.0.1    |
+| Tablet-estudiante   | Wireless   | 129.12.0.17    | 255.255.248.0    | 129.12.0.1    |
+| Wireless host_profesor   | Wireless   | 129.12.0.12    | 255.255.255.0    | 129.12.0.1    |
+| Wireless host_estudiante   | Wireless   | 129.12.0.15    | 255.255.248.0    | 129.12.0.1    |
+| Wireless host_técnico   | Wireless   | 129.12.0.16    | 255.255.248.0    | 129.12.0.1    |
+
+Según lo solicitado por el contexto de la red, las VLAN 35, 20 y 40 requieren 1024 clientes, y la VLAN 55 requiere 254 clientes, por lo que para ello, fue necesario aplicar las siguientes transformaciones a las direcciones dadas:
+
+* Para las redes que soliciten 1024 clientes, se utilizó la fórmula mostrada en la _Fig19_ de la siguiente forma:
+
+![image](https://github.com/Ayala217/Wiki-Lab-3/assets/140421850/29a3b5db-d51a-4043-a326-60ed3d176b9d)
+
+##### _Fig19_ Fórmula para calcular en número de hosts en la red.
+
+Donde n es igual al número de 0s en la máscara de subred.
+
+2^{11} - 2 = 2046 clientes disponibles en la red.
+
+Si bien sobrepasa lo solicitado, no era posible utilizar un menor valor debido a que no alcanzaría para el número de clientes solicitado.
+
+* Para las redes que soliciten 254 clientes, la fórmula se utilizó de la siguiente forma:
+
+2^{8} - 2 = 254
+
+En este caso se tiene exactamente el número de clientes solicitados para la red.
+
+## Retos encontrados en el laboratorio
+
+* En la configuración del servicio DHCP, se presentó un problema debido a que los nodos terminales no estaban logrando obtener una dirección IP de dicho servicio, y aunque se comprobó que los nodos terminales tenían conexión con el servidor, el servicio seguía sin funcionar. El grupo del laboratorio se dió cuenta que no se había hecho una correcta configuración en el router, puesto que no se había utilizado el comando _iphelper-address_, y sin ello, el servicio no funcionaba.
+
+* Si bien se logró configurar el dispositivo WLC y AP para la conexión inalámbrica de la red, fue un desafío para el grupo del laboratorio averiguar cómo se debía configurar dichos dispositivos, por lo que fue necesario recurrir a internet y preguntar a compañeros de clase por la configuración de los dispositivos.
+
+## Trabajo en equipo
+
+La presente sección cuenta con el objetivo de detallar el procedimiento realizado para el laboratorio, pues como grupo se empezó a diseñar la topología de red y durante el desarrollo del labortario surgieron obstáculos como los anteriormente mencionados, por lo que, para optimizar el tiempo de realización del laboratorio, cada integrante investigaba como solucionar los retos presentados, dando como resultado la efectividad en la realización de la presente práctica.
+
+## Conclusiones
+
+El desarrollo de la simulación de una red WAN con servicios como DHCP, DNS y HTTP han reforzado el aprendizaje del grupo del laboratorio mediante la observación del funcionamiento de dichos servicios, por otra parte, también se han aprendido las aplicaciones de las temáticas vistas en clase mediante la aplicación de un contexto real al presente laboratorio, por ejemplo, se ha observado la importancia del servicio DHCP para evitar pérdidas de tiempo en un contexto donde muchas personas necesitan conectarse a una red. Finalmente, es importante mencionar como en cada práctica de laboratorio el grupo va adquiriendo experiencia al momento de realizar configuraciones y conexiones de los dispositivos, lo cual se evidencia mediante la agilidad de realización de dichos procedimientos.
+
+## Bibliografía
+
+ClassVirtual. Configuración de IP Helper Address Cisco. https://eclassvirtual.com/configuracion-de-ip-helper-address-cisco/
+
+
+
+
+
+
 
 
 
